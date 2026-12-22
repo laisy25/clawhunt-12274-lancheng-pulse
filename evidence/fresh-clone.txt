@@ -1,0 +1,11 @@
+岚城脉搏 · fresh clone 复核（evidence/fresh-clone.txt）
+clone：https://github.com/laisy25/clawhunt-12274-lancheng-pulse （commit 906fd95；Windows 11 x64 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151，offline=True）
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（7 个文件）
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图一致（2 个文件；像素容差：≤200px、通道差 ≤3 的抗锯齿噪声）
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+$ python -m pytest -q
+..........................................                               [100%]
+42 passed in 122.01s (0:02:02)
