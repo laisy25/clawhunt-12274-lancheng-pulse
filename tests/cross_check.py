@@ -37,6 +37,9 @@ def main() -> int:
     lines.append("本包文件数（不含 .git / 缓存）：" + str(sum(len(v) for v in ours.values())))
     lines.append("视图家族：" + " / ".join(mine_views) + "（线网图 / 热力矩阵 / 冲积 / 双向柱 / 点图支杆）")
     lines.append("主题：城市轨道交通线网一日运行（8 线 × 12 站席 × 12 时段）")
+    lines.append("比对范围：同批已交付 3 包 #12278（票房）/ #12277（潮汐）/ #12275（窑火）；不含他人在制单、在投未交付包与更早其他系列。")
+    lines.append("算法：对每个文件取 SHA-256；同一哈希才计「逐字节相同」；另比对视图标签集合（tokens.json）与主题专属词（README/rubric/brief）。")
+    lines.append("复跑：python identify.py ｜ python tests/cross_check.py --out evidence/cross-check.txt ｜ python tests/manifest.py --check")
     lines.append("")
     total_common = 0
     for sid in SIBLINGS:
