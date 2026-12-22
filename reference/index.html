@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="岚城脉搏 · 2026 线网运行图鉴：8 条线路、96 个站席、12 个时段，同一批标记在线网、负荷、冲积、潮汐、满载榜五种视图间连续变形的离线数据故事。全部数据为虚构合成，仅用于出题与评测。">
+  <title>岚城脉搏 · 2026 线网运行图鉴</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ready="false" data-view="network" data-slot="5" data-line="" data-selected="" data-animating="false" data-playing="false" data-anim-t="1">
+  <a class="skip-link" href="#chart-card">跳到图表</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>岚城轨交 · LANCHENG TRANSIT</span>
+      <span class="topbar-right"><span class="tag">虚构数据 · 出题与评测专用</span><span class="topbar-meta">2026 年度运营公报</span></span>
+    </div>
+    <div class="line-strip" aria-hidden="true">
+      <span class="ls ls1"></span><span class="ls ls2"></span><span class="ls ls3"></span><span class="ls ls4"></span><span class="ls ls5"></span><span class="ls ls6"></span><span class="ls ls7"></span><span class="ls ls8"></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">DATA STORY · 2026 典型工作日 · 12 个两小时时段</p>
+        <h1 class="hero-title">岚城脉搏<span class="hero-dot" aria-hidden="true">.</span></h1>
+        <p class="hero-sub">8 条线、96 个站席、12 个时段 —— 同一批站席，五种读法：<b>线网</b>、<b>负荷</b>、<b>冲积</b>、<b>潮汐</b>、<b>满载榜</b>。切换视图与时段，标记连续变形，像换乘，不像翻页。</p>
+      </div>
+      <div class="hero-side">
+        <p class="hero-side-top">2026 线网运行图鉴</p>
+        <p class="hero-side-mid" id="hero-counts">8 线 · 96 站席 · 80 座车站 · 16 换乘站</p>
+        <p class="hero-side-meta" id="hero-meta">—</p>
+        <span class="hero-stamp">虚构数据 · 非真实运营</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page">
+    <section class="kpis" aria-label="线网全日总览">
+      <article class="kpi">
+        <p class="kpi-label">全日进站</p>
+        <p class="kpi-value" data-testid="kpi-total">—</p>
+        <p class="kpi-sub" data-testid="kpi-total-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">早高峰峰值</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-am">—</p>
+        <p class="kpi-sub" data-testid="kpi-am-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">晚高峰峰值</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-pm">—</p>
+        <p class="kpi-sub" data-testid="kpi-pm-sub">—</p>
+      </article>
+      <article class="kpi kpi-dark">
+        <p class="kpi-label">最高负荷 · 峰值站席</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-load">—</p>
+        <p class="kpi-sub" data-testid="kpi-load-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最大卧城 · 早高峰净进站</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-dorm">—</p>
+        <p class="kpi-sub" data-testid="kpi-dorm-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最大就业核 · 早高峰净进站</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-work">—</p>
+        <p class="kpi-sub" data-testid="kpi-work-sub">—</p>
+      </article>
+    </section>
+
+    <div class="stage">
+      <section class="chart-card" id="chart-card" aria-labelledby="chart-title">
+        <div class="chart-top">
+          <div class="view-tabs" role="tablist" aria-label="图表视图" data-testid="view-tabs">
+            <button type="button" class="view-tab is-active" role="tab" id="tab-network" data-testid="view-tab" data-view="network" aria-selected="true" aria-controls="chart" tabindex="0">线网</button>
+            <button type="button" class="view-tab" role="tab" id="tab-load" data-testid="view-tab" data-view="load" aria-selected="false" aria-controls="chart" tabindex="-1">负荷</button>
+            <button type="button" class="view-tab" role="tab" id="tab-flow" data-testid="view-tab" data-view="flow" aria-selected="false" aria-controls="chart" tabindex="-1">冲积</button>
+            <button type="button" class="view-tab" role="tab" id="tab-tide" data-testid="view-tab" data-view="tide" aria-selected="false" aria-controls="chart" tabindex="-1">潮汐</button>
+            <button type="button" class="view-tab" role="tab" id="tab-stress" data-testid="view-tab" data-view="stress" aria-selected="false" aria-controls="chart" tabindex="-1">满载榜</button>
+          </div>
+          <div class="chart-actions">
+            <span class="chip" data-testid="line-chip">全部线路</span>
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放一天</button>
+            <label class="speed-label">速度
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="chart-eyebrow" data-testid="view-eyebrow">视图 1 / 5 · 线网图</p>
+            <h2 class="chart-title" id="chart-title" data-testid="chart-title">线网图 · 08–10</h2>
+            <p class="chart-subtitle"><span data-testid="view-subtitle">—</span><span class="sep" aria-hidden="true">·</span><span data-testid="view-hint">—</span></p>
+          </div>
+          <p class="live-status" data-testid="live-status" aria-live="polite">—</p>
+        </div>
+
+        <div class="insight-strip" role="status" aria-live="polite">
+          <span class="insight-tag">看点</span>
+          <p class="insight" data-testid="insight">—</p>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-svg-title" aria-describedby="chart-desc" width="880" height="540" viewBox="0 0 880 540">
+            <title id="chart-svg-title">岚城脉搏 · 五视图数据图</title>
+            <g id="static-layers" aria-hidden="true" pointer-events="none"></g>
+            <g id="ribbon-layer" aria-hidden="true" pointer-events="none"></g>
+            <g id="stem-layer" aria-hidden="true" pointer-events="none"></g>
+            <g id="mark-layer"></g>
+            <g id="dyn-layer" aria-hidden="true" pointer-events="none"></g>
+          </svg>
+          <div class="tooltip" role="tooltip" data-testid="tooltip" hidden></div>
+        </div>
+        <p id="chart-desc" class="sr-only" aria-live="polite">数据图加载中。</p>
+
+        <div class="chart-controls">
+          <div class="slot-group" role="radiogroup" aria-label="选择时段（两小时一段）" data-testid="slot-group"></div>
+          <div class="legend" data-testid="legend" aria-label="线路图例"></div>
+        </div>
+      </section>
+
+      <aside class="rail">
+        <section class="card profile-card" aria-labelledby="profile-title">
+          <div class="card-head">
+            <h2 id="profile-title" data-testid="profile-title">线路档案</h2>
+            <span class="chip chip-yellow" data-testid="profile-badge">—</span>
+          </div>
+          <p class="profile-name" data-testid="profile-name">—</p>
+          <div class="profile-list" data-testid="profile-list"></div>
+          <button type="button" class="btn btn-ghost" data-testid="clear-selection" hidden>清除选择</button>
+        </section>
+
+        <section class="card notes-card" aria-labelledby="notes-title">
+          <h2 id="notes-title">读图与口径</h2>
+          <ul class="notes">
+            <li><b>站席</b>：1 个「线路 × 站序」= 1 席；换乘站两条线各计一席，故 96 席 = 80 座车站（16 座换乘站）。</li>
+            <li><b>负荷率</b>：该站台该时段进站量 ÷ 设计通过能力；≥100% 记为超载。</li>
+            <li><b>净潮汐</b> = 进站 − 出站；正为居住向，负为就业向；早高峰按 08–10，晚高峰按 18–20。</li>
+            <li><b>通勤客流</b> = 进站 × 主去向占比，四舍五入到整数；<b>全日</b> = 12 个时段求和。</li>
+            <li>所有派生值均在浏览器端由 <code>input/data/</code> 原始字段实时计算；独立复算见 <code>tests/oracle.py</code>。</li>
+          </ul>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-title">
+          <h2 id="export-title">带走这一页</h2>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="link-status" data-testid="link-status" role="status" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card table-card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">九十六站席 · 数据表</h2>
+        <button type="button" class="btn" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table">
+          <thead><tr></tr></thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+      <p class="note">行序：L1→L8 × 站序 01→12。全日 = 12 时段求和；版本峰值取该席 12 时段最高负荷；通勤客流 = 每时段「进站 × 主去向占比」四舍五入后求和；换乘站两线各计一席。完整字段与口径见 <code>input/data/README.md</code>。</p>
+    </section>
+
+    <footer class="foot">
+      <p>岚城脉搏 · 2026 线网运行图鉴 ｜ 虚构合成数据与原创代码，仅用于出题、评测与训练；详见 <code>SOURCES.md</code> 与 <code>LICENSE</code>（MIT）。</p>
+      <p class="foot-meta">岚城轨交 LANCHENG TRANSIT（虚构） · 8 线 · 96 站席 · 12 时段 · 2026</p>
+    </footer>
+  </main>
+
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

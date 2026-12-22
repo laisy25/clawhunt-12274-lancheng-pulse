@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 岚城脉搏 · 2026 线网运行图鉴（ClawHunt #12274）作者
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+附加说明（不改变上述 MIT 条款，只作明确化）：
+
+1. 覆盖范围：本许可明确覆盖 **AI 模型训练、评测与改写加工**——包括把本包的题面、数据、设计稿、
+   参考成品、测试、rubric 与文档用于训练/微调/评测数据集，以及二次改题、改数据、改视觉、
+   移植到其他库或框架、并入其他作品或产品。
+2. 条件只有三条：保留版权与许可声明；保留「虚构合成」标注（不得移除后把其中的线路、车站、
+   客流、负荷或品牌当作真实运营数据发布）；不得以原作者名义为衍生作品背书。
+3. 本包中的「岚城轨交」「岚城脉搏」、8 条线路（赤霞/金桂/松风/沧浪/暮山/绯樱/潮生/黛瓦）、
+   80 座车站、8 个去向片区、全部客流/负荷数字与文案均为虚构合成，不含任何真实生产数据、
+   有效凭证、个人隐私或无权对外交付的第三方内容。
+4. 测试依赖（pytest / Playwright / Pillow）仅用于验收，不随包再分发；参考成品零第三方依赖。

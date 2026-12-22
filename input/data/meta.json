@@ -1,0 +1,83 @@
+{
+ "title": "岚城脉搏",
+ "subtitle": "2026 线网运行图鉴",
+ "brand": "岚城轨交 · LANCHENG TRANSIT",
+ "edition": "2026 年度运营公报 · 典型工作日",
+ "period": "2026 年 9 月典型工作日 · 12 个两小时时段",
+ "units": {
+  "boardings": "人次/时段",
+  "load": "%",
+  "net": "人次/时段",
+  "flow": "人次/时段"
+ },
+ "disclaimer": "全部线路、车站、去向、客流与负荷均为虚构合成，仅用于出题与评测；不代表任何真实城市或机构。",
+ "slot_labels": [
+  "00–02",
+  "02–04",
+  "04–06",
+  "06–08",
+  "08–10",
+  "10–12",
+  "12–14",
+  "14–16",
+  "16–18",
+  "18–20",
+  "20–22",
+  "22–24"
+ ],
+ "slot_count": 12,
+ "station_count": 80,
+ "slot_seat_count": 96,
+ "interchange_count": 16,
+ "line_count": 8,
+ "known_facts": {
+  "total_boardings": 1428916,
+  "morning_peak": {
+   "slot": 5,
+   "label": "08–10",
+   "boardings": 281443
+  },
+  "evening_peak": {
+   "slot": 10,
+   "label": "18–20",
+   "boardings": 256141
+  },
+  "load_max": 128,
+  "load_max_ties": [
+   {
+    "slot_id": "L5-05",
+    "station": "梧桐巷",
+    "line": "L5",
+    "slot": 5
+   },
+   {
+    "slot_id": "L7-08",
+    "station": "石鼓",
+    "line": "L7",
+    "slot": 5
+   }
+  ],
+  "am_net_max": {
+   "value": 5788,
+   "cells": [
+    {
+     "slot_id": "L8-01",
+     "station": "云栖里",
+     "line": "L8"
+    }
+   ]
+  },
+  "am_net_min": {
+   "value": -5894,
+   "cells": [
+    {
+     "slot_id": "L2-08",
+     "station": "金融城",
+     "line": "L2"
+    }
+   ]
+  },
+  "flow_total": 992033,
+  "flow_top_dest": "科创园"
+ }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "D1",
+  "name": "中央商务区",
+  "short": "CBD"
+ },
+ {
+  "id": "D2",
+  "name": "科创园",
+  "short": "TECH"
+ },
+ {
+  "id": "D3",
+  "name": "大学城",
+  "short": "UNI"
+ },
+ {
+  "id": "D4",
+  "name": "会展湾",
+  "short": "EXPO"
+ },
+ {
+  "id": "D5",
+  "name": "老城厢",
+  "short": "OLD"
+ },
+ {
+  "id": "D6",
+  "name": "港区",
+  "short": "PORT"
+ },
+ {
+  "id": "D7",
+  "name": "医谷",
+  "short": "MED"
+ },
+ {
+  "id": "D8",
+  "name": "文创园",
+  "short": "ART"
+ }
+]

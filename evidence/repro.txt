@@ -1,0 +1,40 @@
+岚城脉搏 · 2026 线网运行图鉴（ClawHunt #12274）—— 一键复跑与预期输出
+=====================================================================
+
+环境（本机实跑，Windows 11 x64，无容器）：
+  Python 3.14.0 ｜ pytest 9.2.0 ｜ Playwright 1.62.0（Chromium 151 headless）｜ Pillow 12.1.1
+  无需 Node / 构建 / 环境变量 / 账号 / 网络；测试在 offline=True 上下文中运行。
+
+以包根为工作目录：
+  python -m pip install pytest==9.2.0 playwright==1.62.0 pillow
+  python -m playwright install chromium
+
+【一步判定】
+  python input/generate.py --check
+  python input/design/make_design.py --check
+  python -m pytest -q
+  python tests/manifest.py --check
+
+预期末四行：
+  OK: input/data/* 与 reference/data.js 均与生成器一致（7 个文件）
+  [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+  42 passed in ...s
+  [ok] MANIFEST.sha256 与磁盘一致（NN 个文件）
+
+【单项复核】
+  python input/generate.py --facts        # 事实摘要（KPI/边界/并列/极值）
+  python tests/dump_oracle.py             # 重建 evidence/oracle.txt（独立复算全文）
+  python identify.py                      # 选题三列指纹
+  python tests/cross_check.py --out evidence/cross-check.txt   # 与 #12275/#12277/#12278 逐文件比对
+  python tests/capture_evidence.py        # 重建截图/导出/渲染图/identify.txt（约 17s）
+
+【参考成品】
+  - 直接以 Chromium 打开 reference/index.html（断网亦可；file:// 直开，5 个本地文件）。
+  - 或：python -m http.server 8047 --bind 127.0.0.1 → http://127.0.0.1:8047/reference/
+  - 最小启动验收 5 步见 README §二；口径与契约见 brief.md §4 与 input/data/README.md。
+
+【本机已实跑记录】
+  - 本地完整实跑：42 passed（见 evidence/tests.txt）。
+  - fresh clone 实跑：42 passed（见 evidence/fresh-clone.txt 与 tests.txt 追加段）。
+  - 未跑：Linux/macOS、Firefox/WebKit、真机、读屏器、Docker、云 CI（如实声明，不伪造）。
+    验收方可在任意系统按上方「一步判定」复跑，或按 README §四「跨环境最小冒烟」手动核对。

@@ -1,0 +1,5 @@
+# 岚城脉搏 #12274：只忽略解释器缓存与临时目录；证据与设计稿全部入库。
+__pycache__/
+*.pyc
+.pytest_cache/
+.evidence_tmp/
