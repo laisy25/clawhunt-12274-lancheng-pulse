@@ -9,3 +9,6 @@ $ python tests/manifest.py --check
 $ python -m pytest -q
 ..........................................                               [100%]
 42 passed in 122.01s (0:02:02)
+
+注：fresh clone 实跑于 906fd95（代码/测试/数据/参考成品与最终 151e072 逐字节相同；其后提交仅 README/SOURCES/rubric/evidence/cross_check.py 文档与证据补充）。
+最终 151e072 本地全量复跑：42 passed in 120.54s（tests.txt 末段）。
