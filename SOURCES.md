@@ -43,7 +43,22 @@
 - **可追溯**：数据/设计 `--check` 逐字节复现；`identify.py` 给出选题指纹；`tests/cross_check.py` 记录与同批题包 0 个逐字节相同。
 - **不覆盖**：真实机构商标、真实数据、第三方内容（本包均未使用）。
 
-## 5. 未验证范围与如实声明
+## 5. 逐文件 → 生成脚本 → 授权条款映射
+
+| 文件/目录 | 生成或编写方式 | 授权与可改写范围 |
+| --- | --- | --- |
+| `input/data/stations.csv`、`hourly.csv`、`network.json`、`destinations.json`、`slots.csv`、`meta.json` | `python input/generate.py`（固定常量表，无随机/时间依赖；`--check` 逐字节复现） | MIT：可复制/修改/合并/再分发/训练/评测/改写；须保留版权与许可、保留虚构标注、不背书（LICENSE 附加说明 1–2） |
+| `reference/data.js` | 同上（`generate.py` 生成；只含原始字段） | 同上 |
+| `reference/index.html`、`styles.css`、`engine.js`、`app.js` | 原创（AI 辅助）手写；无第三方库/外链 | 同上（LICENSE 附加说明 1） |
+| `input/design/tokens.json`、`design-notes.md` | 原创手写 | 同上 |
+| `input/design/design-desktop.png`、`design-mobile.png` | `python input/design/make_design.py` 从参考成品默认态重建（`--check` 像素级容差） | 同上（衍生截图，保留虚构标注） |
+| `brief.md`、`rubric.md`、`README.md`、`input/**/README.md`、`SOURCES.md` | 原创（AI 辅助）编写 | 同上（LICENSE 附加说明 1–2） |
+| `tests/*.py`、`identify.py` | 原创（AI 辅助）编写；只读 `input/data/` 复算 | 同上；测试依赖（pytest/Playwright/Pillow）不随包再分发 |
+| `evidence/*` | `tests/dump_oracle.py`、`tests/capture_evidence.py`、`tests/cross_check.py`、`tests/manifest.py`、`identify.py` 产物 + 实跑输出 | 同上；截图/导出源自本包参考成品 |
+
+**授权条款对应**：`LICENSE` 正文（MIT）覆盖复制/修改/合并/发布/再分发/再许可/销售；「附加说明 1」明确覆盖 **AI 模型训练、评测与改写加工**（含二次改题、改数据、改视觉、移植、并入其他作品）；「附加说明 2」给出三条条件；「附加说明 3」声明全部虚构。`LICENSE` 为唯一授权文件，`SOURCES.md` 不额外设限。
+
+## 6. 未验证范围与如实声明
 
 - 本机为 Windows 11 x64 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0（Chromium 151 headless）+ Pillow 12.1.1；未在 Linux/macOS、Firefox/WebKit、真机或读屏器上实跑；未起 Docker / 云 CI。自动断言只驱动 Chromium；跨环境以 README §四的「一步判定」与手动冒烟为准，不伪造记录。
 - 参考成品为纯静态单页：无后端、无数据库、无账号、无网络；所有派生值在浏览器端由原始数据实时计算；`file://` 直开与 `python -m http.server` 均可。

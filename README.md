@@ -86,6 +86,18 @@ python -m pytest -q
 | 4 素材来源与授权（覆盖训练并允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_offline_boot_no_network` |
 | 5 属指定场景与题型、不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator`、`test_four_parts_present` |
 
+**需求条目 → 成品位置 → 用例（R1–R3 逐条落点）**
+
+| 需求条目 | 成品 / 素材位置 | 代表用例 |
+| --- | --- | --- |
+| R1 口径与数据网格（站席/换乘/净潮汐/负荷/通勤客流/并列） | `input/data/*`、`input/data/README.md`、`reference/engine.js` | `test_data_integrity_and_shapes`、`test_oracle_boundaries_ties_and_kpis` |
+| R1 五视图几何与颜色（线网/负荷/冲积/潮汐/满载榜） | `reference/engine.js`、`reference/app.js`、`input/design/tokens.json` | `test_network_geometry_and_labels`、`test_load_heatmap_geometry_values_and_thresholds`、`test_flow_alluvial_geometry_and_values`、`test_tide_diverging_geometry_and_axis`、`test_stress_lollipop_order_and_geometry` |
+| R1 KPI / 档案 / 看点 / 数据表 | `reference/index.html`、`reference/app.js`、`reference/engine.js` | `test_default_state_and_kpis`、`test_profile_all_lines_and_stations`、`test_insights_match_oracle_all_views`、`test_data_table_matches_oracle` |
+| R2 连续过渡 / 打断 / 播放 / 减少动态 | `reference/app.js`、`reference/engine.js`（`MS`） | `test_view_transition_midframe`、`test_slot_and_select_transition_midframe`、`test_play_pause_speed_and_loop`、`test_reduced_motion_instant` |
+| R2 选中 / 聚焦 / tooltip / 键盘 / 深链 | `reference/app.js` | `test_mark_selection_profile_and_partner`、`test_line_focus_legend_and_profile`、`test_tooltip_content_and_hide`、`test_keyboard_tabs_and_slots`、`test_global_keys_views_slots_play_esc`、`test_hash_deeplink_and_history` |
+| R3 导出 SVG/CSV、复制链接、手机、无障碍、CSP | `reference/app.js`、`reference/engine.js`（`posterSvg`/`csvText`）、`reference/index.html` | `test_export_svg_all_views_and_selected`、`test_export_csv_exact`、`test_copy_link_success_and_fallback`、`test_mobile_layout_and_touch`、`test_accessibility_contract`、`test_offline_boot_no_network` |
+| 来源 / 授权 / 去重 / 证据 | `SOURCES.md`、`LICENSE`、`identify.py`、`tests/cross_check.py`、`evidence/` | `test_sources_license_and_compliance`、`test_identify_and_dedup`、`test_evidence_bundle` |
+
 **一步判定（验收方，复制即用）**
 
 ```bash
@@ -125,7 +137,20 @@ python tests/manifest.py                      # 重建 evidence/MANIFEST.sha256
 
 - `input/generate.py` 用固定常量表生成 `input/data/*` 与 `reference/data.js`（无随机、无时间依赖）；`--check` 逐字节校验。
 - `tests/oracle.py` 只读 `input/data/` 独立复算（不引用 `reference/` 代码）；`tests/dump_oracle.py` 输出 KPI、60 条看点、档案、边界、CSV 样例与五视图几何抽检；`tests/test_story.py` 用同一 oracle 对页面逐字段/逐像素（±0.06px）对账。
-- `input/design/make_design.py` 从参考成品默认状态重建两张设计稿；`--check` 逐字节比对。
+- `input/design/make_design.py` 从参考成品默认状态重建两张设计稿；`--check` 像素级比对（抗锯齿容差：≤200px、通道差 ≤3；见 `make_design.py` 注释）。
+
+**去重复核（第三方可自行判定）**：`python identify.py` 打印「主题 / 数据 / 视图家族 / 视觉」三列指纹与 `key`（`sha256(stations.csv, hourly.csv, 视图标签, 线路色, 地图框)`）；`python tests/cross_check.py --out evidence/cross-check.txt` 对 `../clawhunt-12275`、`../clawhunt-12277`、`../clawhunt-12278` 逐文件 SHA-256（相同哈希才计「逐字节相同」）并比对视图标签集合与主题专属词；`evidence/cross-check.txt` 记录 **0 个逐字节相同**、视图交集为空。仓库外 fresh clone 没有同批目录时，`test_identify_and_dedup` 回退读取 `evidence/cross-check.txt`（不影响结论）。
+
+**可交付水准的量化阈值（与 rubric P0 一起判）**
+
+| 维度 | 阈值 | 判定处 |
+| --- | --- | --- |
+| 首屏 | 1440×960 下图表 `bottom ≤ 960`、宽 `≥820`、KPI 一行 6 列；整页 `scrollWidth == 1440` | `test_desktop_viewport_layout` |
+| 过渡 | 视图 600ms / 时段 420ms / 选中 260ms；中帧位置误差 ≤0.06px、缓动 `e=1−(1−t)³`；520ms 仍在动、640ms 收束；收束后 1s 几何不变 | `test_view_transition_midframe`、`test_slot_and_select_transition_midframe` |
+| 打断 | 从当前插值帧重入；快速连切后 = 最后目标；无残留 rAF | `test_transition_interruption_and_rapid_switch` |
+| 定量 | 六 KPI、60 条看点、8 线路 + 4 站席档案逐字 = oracle；几何 150 组误差 ≤0.06px | `test_insights_match_oracle_all_views`、`test_oracle_boundaries_ties_and_kpis` |
+| 导出 | CSV 与 oracle **逐字节 0 误差**；SVG 1200×840、96 标记、禁用元素 0、可独立打开 | `test_export_csv_exact`、`test_export_svg_all_views_and_selected` |
+| 手机 | 390×844：`scrollWidth == innerWidth == 390`、SVG 346×460、KPI 2 列、表格卡内横滚 | `test_mobile_layout_and_touch` |
 - `tests/capture_evidence.py` 截取桌面五视图 + 选中态、手机两视图整页、五视图 SVG 导出 + 选中态导出、CSV 样例、导出海报独立渲染图与 `identify.txt`。
 
 ## 六、证据清单（`evidence/`）
